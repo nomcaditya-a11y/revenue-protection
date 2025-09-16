@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKG Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>PKG Monitoring Dashboard</h1>
+            <div class="header-controls">
+                <div class="pkg-selector">
+                    <label for="pkgSelect" class="form-label">Select PKG:</label>
+                    <select id="pkgSelect" class="form-control pkg-dropdown">
+                        <option value="hiprint">Hiprint (PKG-1)</option>
+                        <option value="genus">Genus (PKG-3)</option>
+                    </select>
+                </div>
+                <button class="btn btn--secondary user-btn" id="userBtn">
+                    <span class="user-icon">👤</span>
+                    User
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Main Abstract Table -->
+            <section class="table-section">
+                <h2>Main Abstract</h2>
+                <div class="table-container">
+                    <table id="mainAbstractTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="wrap-text">Region</th>
+                                <th class="wrap-text">Circle</th>
+                                <th class="wrap-text">No. of Conn. in List</th>
+                                <th class="wrap-text">No. of Conn. Checking</th>
+                                <th class="wrap-text">Category</th>
+                                <th colspan="2" class="wrap-text">Irregularities</th>
+                                <th class="wrap-text">MP</th>
+                                <th class="wrap-text">Misuse Unit</th>
+                                <th class="wrap-text">Misuse Demand (Amount In Lac)</th>
+                                <th class="wrap-text">Misuse Recovery (Amount In Lac)</th>
+                                <th colspan="5" class="wrap-text">Theft Count</th>
+                                <th class="wrap-text">Theft Unit</th>
+                                <th class="wrap-text">Theft Demand (Amount In Lac)</th>
+                                <th class="wrap-text">Theft Recovery (Amount In Lac)</th>
+                                <th class="wrap-text">Total Demand (Amount In Lac)</th>
+                                <th class="wrap-text">Total Recovery (Amount In Lac)</th>
+                                <th class="wrap-text">Balance (Amount In Lac)</th>
+                            </tr>
+                            <tr class="sub-header">
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th class="wrap-text">Not Found</th>
+                                <th class="wrap-text">Found</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th class="wrap-text">Direct</th>
+                                <th class="wrap-text">By Pass</th>
+                                <th class="wrap-text">Resistance</th>
+                                <th class="wrap-text">Cover Open</th>
+                                <th class="wrap-text">Other</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="mainAbstractBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Status Sub-Tables -->
+            <div class="status-tables">
+                <!-- Report Submission -->
+                <section class="table-section">
+                    <h3 id="reportSubmissionTitle">Report Submission</h3>
+                    <div class="table-container">
+                        <table id="reportSubmissionTable" class="status-table">
+                            <thead>
+                                <tr>
+                                    <th>S No.</th>
+                                    <th>Region Name</th>
+                                    <th>Report Type</th>
+                                    <th>Actions</th>
+                                    <th>Files</th>
+                                    <th>Date Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportSubmissionBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Report Screening -->
+                <section class="table-section">
+                    <h3>Report Screening - CSPDCL</h3>
+                    <div class="table-container">
+                        <table id="reportScreeningTable" class="status-table">
+                            <thead>
+                                <tr>
+                                    <th>S No.</th>
+                                    <th>Region Name</th>
+                                    <th>Report Type</th>
+                                    <th>Actions</th>
+                                    <th>Files</th>
+                                    <th>Date Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportScreeningBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Case Booked -->
+                <section class="table-section">
+                    <h3>Case Booked by CSPDCL</h3>
+                    <div class="table-container">
+                        <table id="caseBookedTable" class="status-table">
+                            <thead>
+                                <tr>
+                                    <th>S No.</th>
+                                    <th>Region Name</th>
+                                    <th>Report Type</th>
+                                    <th>Actions</th>
+                                    <th>Files</th>
+                                    <th>Date Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="caseBookedBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Action Successful</h4>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
